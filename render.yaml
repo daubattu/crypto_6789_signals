@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: btc-trading-bot
+    env: node
+    region: singapore # Chọn region gần Việt Nam nhất
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false # Phải nhập manual trong Render dashboard
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: TIMEFRAME
+        value: 1h # Default value, có thể override trong dashboard
+    healthCheckPath: / # Không cần health check vì bot không có HTTP server
+    autoDeploy: true # Tự động deploy khi push code mới lên GitHub
